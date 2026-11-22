@@ -8,4 +8,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Blockout.unity
     guid: 5d2c6e14b868b4175add6055375e60db
+  - enabled: 1
+    path: Assets/Scenes/A2-environment.unity
+    guid: 0a6a62363cdcefb48953180e2310dc16
+  - enabled: 1
+    path: Assets/Scenes/Lighting.unity
+    guid: 9b9639f01a4ae1943bca2c3694caf901
   m_configObjects: {}

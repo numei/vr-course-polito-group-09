@@ -43,3 +43,10 @@ Equipment and debris are static blockout placeholders. VR locomotion, grabbing, 
 | `Packages`         | Package manifest and dependency lockfile             |
 | `ProjectSettings`  | Unity project configuration                          |
 | `Docs`             | Reference images, floor plan and scene overview      |
+
+
+## External assets
+
+- [3D Free Modular Kit — Barking Dog](https://assetstore.unity.com/packages/3d/environments/3d-free-modular-kit-85732), imported under `Assets/Barking_Dog/3D Free Modular Kit`. 
+
+- [Modern LED Lighting Pack](https://assetstore.unity.com/packages/3d/props/electronics/modern-led-lighting-pack-340786), imported under `Assets/PolyKebap/LED Light Essentials Pack`. 
