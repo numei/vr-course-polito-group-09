@@ -43,3 +43,43 @@ Equipment and debris are static blockout placeholders. VR locomotion, grabbing, 
 | `Packages`         | Package manifest and dependency lockfile             |
 | `ProjectSettings`  | Unity project configuration                          |
 | `Docs`             | Reference images, floor plan and scene overview      |
+
+
+## External assets
+All external assets are imported into assets.
+
+- [3D Free Modular Kit — Barking Dog](https://assetstore.unity.com/packages/3d/environments/3d-free-modular-kit-85732)
+
+- [Modern LED Lighting Pack](https://assetstore.unity.com/packages/3d/props/electronics/modern-led-lighting-pack-340786) 
+
+- [Control tablet](https://sketchfab.com/3d-models/rugged-tablet-01-7df208afa36a41d0a7592ae83cde8979).
+
+- [floating object_1](https://sketchfab.com/3d-models/sci-fi-container-96fb7ded0eb44cd18dd5c1e7bb3eb74f).
+
+- [floating object_2](https://sketchfab.com/3d-models/sci-fi-crate-game-asset-78439b748da04864bfb17e2d52777f2a).
+
+- [SuperComputer](https://sketchfab.com/3d-models/sci-fi-supercomputer-9464e880c35e4fd29c0cdb6fefe5ebba).
+
+- [waterBottle](https://sketchfab.com/3d-models/water-bottle-free-5fff38c0cdb94695b58ee31a2eda8866).
+
+- [Dartboard](https://sketchfab.com/3d-models/game-ready-darts-asset-27412ae932354f26b162addc3ac39581).
+
+- [Wrench](https://science.nasa.gov/3d-resources/wrench/).
+
+- [International Space Station (ISS) (E) (Internal)](https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/International%20Space%20Station%20(ISS)%20(E)%20(Internal))
+
+- [Stylized Sci-fi Lockers](https://sketchfab.com/3d-models/stylized-sci-fi-lockers-8187cf235d7d4b5aab04c55d16fbb5f9)
+
+- [Sci fi desk](https://www.fab.com/listings/db1b0eca-c4aa-422f-8442-014340461e7b)
+
+- [animated screen](https://sketchfab.com/3d-models/mounted-tv-animated-screen-0c2f07dd08294fa7879c424e084f5d71)
+
+- [sci fi monitor](https://sketchfab.com/3d-models/sci-fi-monitor-cc2f49493806480e95faeef4042f206c)
+
+- [TV with a wall mount](https://sketchfab.com/3d-models/tv-with-a-wall-mount-a705d9f31bb04b17b6da244e6ea38e2f)
+
+- [sci-fi seat](https://sketchfab.com/3d-models/sci-fi-seat-71e4f630a37741f29b8a46f04249a92f)
+
+- [First Aid Box](https://sketchfab.com/3d-models/first-aid-box-10f0dbf1f1b046f4b8b30dea420d1c3b)
+
+- [Cosmic Retro](https://assetstore.unity.com/packages/3d/environments/sci-fi/free-low-poly-sci-fi-mess-hall-environment-demo-cosmic-retro-325596)
