@@ -1,0 +1,175 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "town-recycling-bin-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_town-recycling-bin-kit_litter-bin_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-recycling-bin-kit_litter-bin_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-recycling-bin-kit_recycle-box_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-recycling-bin-kit_recycle-box_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-recycling-bin-kit_sorted-trio_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-recycling-bin-kit_sorted-trio_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/town-recycling-bin-kit.png",
+  "pieces": [
+    {
+      "id": "recycle-box",
+      "file": "town-recycling-bin-kit_recycle-box.fbx",
+      "triangles": 952,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-recycling-bin-kit_recycle-box",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-recycling-bin-kit_recycle-box_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-recycling-bin-kit_recycle-box_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/town-recycling-bin-kit_recycle-box.png"
+    },
+    {
+      "id": "sorted-trio",
+      "file": "town-recycling-bin-kit_sorted-trio.fbx",
+      "triangles": 1868,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-recycling-bin-kit_sorted-trio",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-recycling-bin-kit_sorted-trio_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-recycling-bin-kit_sorted-trio_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/town-recycling-bin-kit_sorted-trio.png"
+    },
+    {
+      "id": "litter-bin",
+      "file": "town-recycling-bin-kit_litter-bin.fbx",
+      "triangles": 728,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-recycling-bin-kit_litter-bin",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-recycling-bin-kit_litter-bin_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-recycling-bin-kit_litter-bin_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/town-recycling-bin-kit_litter-bin.png"
+    }
+  ]
+}
