@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class Gunshot : MonoBehaviour
 {
@@ -23,6 +24,18 @@ public class Gunshot : MonoBehaviour
         var bulletPrefab = Instantiate(bullet, bulletPosition.position, bulletPosition.rotation);
         
         var bulletRB = bulletPrefab.GetComponent<Rigidbody>();
+
+        // A simulated controller can overlap the player capsule. Ignore only the
+        // emitting prop and its current holder, leaving the scene colliders intact.
+        if (bulletPrefab.TryGetComponent(out Collider hitbox) && TryGetComponent(out XRGrabInteractable grab))
+        {
+            foreach (var propCollider in grab.colliders)
+                Physics.IgnoreCollision(hitbox, propCollider);
+
+            var player = grab.firstInteractorSelecting?.transform.GetComponentInParent<CharacterController>();
+            if (player != null)
+                Physics.IgnoreCollision(hitbox, player);
+        }
         
         var direction = bulletPrefab.transform.TransformDirection(Vector3.forward);
         

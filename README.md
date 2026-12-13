@@ -33,18 +33,20 @@ Not applicable. This is a VR project; see the XR Interaction Toolkit interaction
 
 | Object | Interaction used | What happens |
 | --- | --- | --- |
-| `BottleWater` and `Wrench` | XR Grab Interactable | Grab with either hand. The object follows the hand until released. |
+| `BottleWater` and `Wrench` | XR Grab Interactable | Grab with either hand. The object follows the hand until released. While holding the main bottle, use the other hand to lift `CapPivot`. Release the cap to put it back. |
 | `BottleWater (spare)` | XR Grab Interactable | A second bottle that follows the hand along the work surface. |
 | `SockeInteraction` | XR Socket Interactor | Release a compatible prop inside the marked socket. The socket takes the prop and aligns it with its attachment point. |
 | `volcanic-lava-rock 1` and `town-recycling-bin-kit_litter-bin` | XR Grab Interactable and bin trigger | Pick up a meteorite and drop it into the recycling bin. The meteorite disappears when it reaches the bin's trigger. |
 | `Gun 1` and `darts (1)` | XR Grab Interactable and Activate | While holding the prop, use its controller trigger. A hit makes a sound and leaves a blue mark for three seconds. In the simulator, hold `Z` while the prop is held to see the scope. |
-| `ControlTablet` | XR Grab Interactable and right-hand XR ray for UI | The first grab opens the holographic interface. Aim the right-hand ray at a button and use its trigger to open spacecraft status, astronaut health or entertainment, and to control music playback. |
+| `ControlTablet` and its holographic `Canvas` | XR Grab Interactable and right-hand XR ray for UI | Holding the tablet opens the interface. Use the right ray to move the panel with grip or click with the trigger. Explore spacecraft status, crew health and entertainment, including music playback and volume. Releasing the tablet closes the interface. |
 
 ### Notes for the reviewer
 
 - The scene uses XR Interaction Toolkit 3.4.1 and Unity's Input System. Focus the Game view to control the built-in XR Device Simulator using your keyboard and mouse.
-- Press `U` for body controls and use `WASD` and the mouse to move and look. Press `T` or `Y` to control the left or right controller. Use `R` to switch the mouse between rotation and translation, and `Q` or `E` to move the selected device vertically.
-- In simulator controller mode, hold `G` to grip and release it to let go. Press `F` for the selected controller's trigger. If the simulator shows hand mode, press `H` to switch to controller mode. For the tablet, grab it with the left controller and use the right controller to point and activate a UI button. Follow the in-scene prompts to find each interaction.
+- Press `U` for body controls. Move with `WASD` and look with the mouse. If the simulator shows hand mode, press `H` to switch to controller mode.
+- Press `T` for the left controller or `Y` for the right. From the default settings, tap `3` once to switch from joystick input to hand movement. Use `WASD` to move the hand, `Q` to lower it and `E` to raise it. Press `R` to switch the mouse between rotation and translation.
+- The blue outline appears at 30 cm. Move the controller within 10 cm of the object, then press and hold `G`. If you pressed too early, release and press again. Release `G` to let go. Press `F` for the trigger.
+- For two-handed interactions, hold `G` with the left controller selected, press `Y`, then release `G`. The left controller keeps holding the object. Aim the right ray and tap `F` to click a tablet button, or use `G` at the bottle cap. Press `T` with `G` released to let go with the left controller.
 
 ### Development limitations and future improvements
 
