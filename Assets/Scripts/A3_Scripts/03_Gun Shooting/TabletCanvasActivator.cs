@@ -9,46 +9,33 @@ public class TabletCanvasActivator : MonoBehaviour
     [Header("Settings")]
     public float displayDistance = 0.8f;
 
-    private bool isFollowingCamera = false;
-
-    public void ToggleCanvas()
+    public void SetCanvasVisible(bool visible)
     {
-        if (holographicCanvas == null || mainCamera == null)
+        if (visible && (holographicCanvas == null || mainCamera == null))
         {
             Debug.LogError("Canvas or Main Camera is missing!");
             return;
         }
 
-        if (holographicCanvas.activeSelf)
-        {
-            holographicCanvas.SetActive(false);
-            isFollowingCamera = false;
-        }
-        else
-        {
-            holographicCanvas.SetActive(true);
-            isFollowingCamera = true;
+        if (holographicCanvas == null)
+            return;
+
+        if (visible)
             UpdateCanvasTransform();
-        }
+
+        holographicCanvas.SetActive(visible);
     }
 
     private void LateUpdate()
     {
-        if (isFollowingCamera && holographicCanvas != null && mainCamera != null)
-        {
+        if (holographicCanvas != null && holographicCanvas.activeSelf && mainCamera != null)
             UpdateCanvasTransform();
-        }
     }
 
     private void UpdateCanvasTransform()
-    
     {
-    Transform cam = mainCamera.transform;
-
-    holographicCanvas.transform.position =
-        cam.position + cam.forward * displayDistance;
-
-    // 与相机保持相同旋转，避免左右镜像
-    holographicCanvas.transform.rotation = cam.rotation;
+        Transform cam = mainCamera.transform;
+        holographicCanvas.transform.position = cam.position + cam.forward * displayDistance;
+        holographicCanvas.transform.rotation = cam.rotation;
     }
 }

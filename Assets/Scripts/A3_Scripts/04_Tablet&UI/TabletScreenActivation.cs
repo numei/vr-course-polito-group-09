@@ -1,6 +1,7 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class TabletScreenActivation : MonoBehaviour
 {
@@ -8,33 +9,32 @@ public class TabletScreenActivation : MonoBehaviour
     public TabletCanvasActivator canvasActivator;
     public XRGrabInteractable tabletGrab;
 
-    private void Update()
+    private void OnEnable()
     {
-        if (Keyboard.current == null ||
-            !Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
+        if (tabletGrab == null || canvasActivator == null)
             return;
-        }
 
-        if (tabletGrab == null)
-        {
-            Debug.LogError("Tablet Grab reference is missing!");
-            return;
-        }
+        tabletGrab.selectEntered.AddListener(UpdateCanvasVisibility);
+        tabletGrab.selectExited.AddListener(UpdateCanvasVisibility);
+        UpdateCanvasVisibility();
+    }
 
-        if (!tabletGrab.isSelected)
+    private void OnDisable()
+    {
+        if (tabletGrab != null)
         {
-            Debug.Log("Please grab the tablet first.");
-            return;
+            tabletGrab.selectEntered.RemoveListener(UpdateCanvasVisibility);
+            tabletGrab.selectExited.RemoveListener(UpdateCanvasVisibility);
         }
 
         if (canvasActivator != null)
-        {
-            canvasActivator.ToggleCanvas();
-        }
-        else
-        {
-            Debug.LogError("Canvas Activator reference is missing!");
-        }
+            canvasActivator.SetCanvasVisible(false);
+    }
+
+    private void UpdateCanvasVisibility(BaseInteractionEventArgs _ = null)
+    {
+        bool heldByHand = tabletGrab.interactorsSelecting.Exists(interactor =>
+            interactor is XRBaseInputInteractor hand && hand.handedness != InteractorHandedness.None);
+        canvasActivator.SetCanvasVisible(heldByHand);
     }
 }
