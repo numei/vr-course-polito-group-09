@@ -6,6 +6,54 @@ An astronaut restores a debris-damaged space station. The intended five-to-ten-m
 
 [A0 working document](https://docs.google.com/document/d/1Pux0m5rE4q6pS4W2nduYv1G0DQx8AVyatSrTpV7JYqw/edit?tab=t.0#heading=h.nauhafqlymq3) · [References and floor plan](Docs/blockout-plan.png)
 
+## Assignment 4: Responsive Feedback
+
+**Scene to open:** [`Assets/Scenes/A4-Feedback.unity`](Assets/Scenes/A4-Feedback.unity)
+
+**Built on:** `Assets/Scenes/A3-Interaction.unity` with the A3 lighting, XR rig, simulator, highlighting and interaction events.
+
+Open the `assignment-4` branch in Unity **6000.4.4f1**, double-click the scene and press **Play**. The scene is first in the build list. This version covers audio in parts 1 and 3 of the [A4 brief](https://cgvg-polito.notion.site/A4-42bc27e51e0f8117958bd50785cca9cb).
+
+### Audio on interactions
+
+| Interaction (object) | Sound | Mixer group |
+| --- | --- | --- |
+| Pick up either bottle, the wrench, meteorite, practice blaster or tablet | Plastic, metal, stone or device handling. Pitch distinguishes the two bottles and the two metal props. | SFX |
+| Release a prop or move the holographic panel | Soft release sound, with a tick when the panel is grabbed | SFX |
+| Lift and release the main bottle cap | Separate opening and closing sounds | SFX |
+| Bring the open bottle to the mouth | One sip per approach, heard by the player | SFX |
+| Place a prop in the socket or remove it | Lock tone on attachment, lower release sound on removal | SFX |
+| Put an object in the recycling bin | Confirmation for the meteorite, error tone for other grabbable props | SFX |
+| Use the virtual practice range | Electronic pulse, spatial target impact and distinct scope on/off ticks | SFX |
+| Hold the tablet, select a page and return | Hologram startup, touch tone and lower back tone | SFX |
+| Play, pause or adjust the tablet volume | Play tone, pause click and short volume ticks. Playback stops the opening track. | SFX for controls, Music for playback |
+| Teleport or jump | Short electronic sweep or soft movement cue | SFX |
+
+### Physics behavior
+
+The A3 rigidbodies, socket alignment, cap return, recycling trigger and target collisions still drive the interactions. The drinking cue uses the distance from the open bottle to the player's mouth. It does not simulate liquid.
+
+### Sequenced animation (at least two chained steps)
+
+The part 2 animation is outside this audio milestone.
+
+### Soundscape
+
+[`Orbital.mixer`](Assets/Audio/A4/Orbital.mixer) routes interaction and equipment sounds to **SFX**, the opening and tablet tracks to **Music**, and continuous cabin and suit loops to **Environment**.
+
+- **Opening.** The `Arrival` snapshot plays music over quiet cabin ambience. After four seconds, a ten-second transition to `Cabin` raises the ambience and fades only the `Music/Intro` subgroup. Tablet music remains available.
+- **Equipment.** The ceiling fan near the starting position and the supercomputer at the far end of the cabin have separate, distance-dependent 3D loops.
+- **Airlock.** As the headset crosses the last metre of the airlock, cabin noise fades into breathing inside the helmet. Returning restores cabin noise. The hatch and rails are static in this scene.
+
+[Audio glossary, source links and clip credits](Docs/A4-Audio.md)
+
+### Notes for the reviewer
+
+1. Use the A3 simulator controls below. Walk under the fan and approach the supercomputer. Cross the airlock to the exterior deck, then return.
+2. Hold the main bottle in one hand. With the other hand, lift the cap clear of the opening and keep holding it. Bring the opening near your mouth. Lower it before taking a second sip.
+3. Pick up the tablet to open the hologram. Select **Entertainment**, play music and move the volume control. Release the tablet to close it.
+4. To check routing, open the mixer and mute one group at a time. Muting **Music** leaves the tablet controls audible. Muting **SFX** leaves the background audible.
+
 ## Assignment 3: Interaction
 
 **Scene to open:** `Assets/Scenes/A3-Interaction.unity`
