@@ -1,6 +1,6 @@
-
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class ProximityDetector : MonoBehaviour
 {
@@ -8,23 +8,37 @@ public class ProximityDetector : MonoBehaviour
     public SphereCollider sensor;
     public LayerMask interactableLayer;
 
-    private HashSet<Collider> currentTargets = new HashSet<Collider>();
+    private readonly HashSet<HighlightController> currentTargets = new HashSet<HighlightController>();
+    private readonly HashSet<HighlightController> overlappingTargets = new HashSet<HighlightController>();
 
-    void Update()
+    private void Update()
     {
-        DetectObjects();
+        overlappingTargets.Clear();
+        CollectOverlappingTargets();
+
+        foreach (HighlightController target in currentTargets)
+        {
+            if (target != null && !overlappingTargets.Contains(target))
+                target.ExitRange();
+        }
+
+        foreach (HighlightController target in overlappingTargets)
+        {
+            if (!currentTargets.Contains(target))
+                target.EnterRange();
+        }
+
+        currentTargets.Clear();
+        currentTargets.UnionWith(overlappingTargets);
     }
 
-    void DetectObjects()
+    private void CollectOverlappingTargets()
     {
-        if (sensor == null) return;
+        if (sensor == null)
+            return;
 
-        float radius = sensor.radius *
-            Mathf.Max(
-                sensor.transform.lossyScale.x,
-                sensor.transform.lossyScale.y,
-                sensor.transform.lossyScale.z
-            );
+        Vector3 scale = sensor.transform.lossyScale;
+        float radius = sensor.radius * Mathf.Max(scale.x, scale.y, scale.z);
 
         Collider[] detectedObjects = Physics.OverlapSphere(
             sensor.transform.position,
@@ -33,40 +47,29 @@ public class ProximityDetector : MonoBehaviour
             QueryTriggerInteraction.Collide
         );
 
-        HashSet<Collider> newTargets = new HashSet<Collider>(detectedObjects);
-
-        // Object enters proximity range
-        foreach (Collider col in newTargets)
+        foreach (Collider collider in detectedObjects)
         {
-            if (!currentTargets.Contains(col))
-            {
-                HighlightController controller =
-                    col.GetComponentInParent<HighlightController>();
+            if (collider == null)
+                continue;
 
-                if (controller != null)
-                {
-                    controller.EnterRange();
-                    Debug.Log(gameObject.name + " detected: " + col.name);
-                }
+            HighlightController target = collider.GetComponentInParent<HighlightController>();
+            if (target != null && target.isActiveAndEnabled &&
+                target.TryGetComponent(out XRBaseInteractable interactable) && interactable.isActiveAndEnabled)
+            {
+                overlappingTargets.Add(target);
             }
         }
+    }
 
-        // Object exits proximity range
-        foreach (Collider col in currentTargets)
+    private void OnDisable()
+    {
+        foreach (HighlightController target in currentTargets)
         {
-            if (!newTargets.Contains(col))
-            {
-                HighlightController controller =
-                    col.GetComponentInParent<HighlightController>();
-
-                if (controller != null)
-                {
-                    controller.ExitRange();
-                    Debug.Log(gameObject.name + " lost: " + col.name);
-                }
-            }
+            if (target != null)
+                target.ExitRange();
         }
 
-        currentTargets = newTargets;
+        currentTargets.Clear();
+        overlappingTargets.Clear();
     }
 }

@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
+[RequireComponent(typeof(XRGrabInteractable))]
 public class ScopeController : MonoBehaviour
 {
     [Header("Scope References")]
@@ -10,7 +13,13 @@ public class ScopeController : MonoBehaviour
     [Header("Input")]
     [SerializeField] private Key aimKey = Key.Z;
 
+    private XRGrabInteractable gunGrab;
     private bool isAiming;
+
+    private void Awake()
+    {
+        gunGrab = GetComponent<XRGrabInteractable>();
+    }
 
     private void Start()
     {
@@ -19,13 +28,9 @@ public class ScopeController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null)
-        {
-            SetAiming(false);
-            return;
-        }
-
-        bool aimPressed = Keyboard.current[aimKey].isPressed;
+        bool aimPressed = Keyboard.current != null && Keyboard.current[aimKey].isPressed &&
+            gunGrab.interactorsSelecting.Exists(interactor =>
+                interactor is XRBaseInputInteractor hand && hand.handedness != InteractorHandedness.None);
 
         if (aimPressed != isAiming)
         {
@@ -50,6 +55,8 @@ public class ScopeController : MonoBehaviour
 
     private void OnDisable()
     {
+        isAiming = false;
+
         if (scopeOverlay != null)
             scopeOverlay.SetActive(false);
 
