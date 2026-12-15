@@ -27,8 +27,8 @@ public sealed class BottleDrinkAudio : MonoBehaviour
         else if (!atMouth && distance < 0.16f)
         {
             atMouth = true;
-            if (!sip.isPlaying)
-                sip.Play();
+            // A new approach restarts the cue even if the previous swallow is still audible.
+            sip.Play();
         }
     }
 }
