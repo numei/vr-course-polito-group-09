@@ -155,3 +155,6 @@ All external assets are imported into assets.
 - [First Aid Box](https://sketchfab.com/3d-models/first-aid-box-10f0dbf1f1b046f4b8b30dea420d1c3b)
 
 - [Cosmic Retro](https://assetstore.unity.com/packages/3d/environments/sci-fi/free-low-poly-sci-fi-mess-hall-environment-demo-cosmic-retro-325596)
+
+- [hexagon-door](https://vinish.dev/free-3d-models/sci-fi-doors?utm_source), but this cannot be used in our project; so it is manually processed in the blender,so-called Airlock_Door ，splitting the door into bottom, left and right in order to implement the sequenced animation.
+
