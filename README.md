@@ -34,8 +34,11 @@ Open the `assignment-4` branch in Unity **6000.4.4f1**, double-click the scene a
 The A3 rigidbodies, socket alignment, cap return, recycling trigger and target collisions still drive the interactions. The drinking cue uses the distance from the open bottle to the player's mouth. It does not simulate liquid.
 
 ### Sequenced animation (at least two chained steps)
-
-The part 2 animation is outside this audio milestone.
+- **What it is:** An interactive airlock door system with pressing button mounted on the door, which the door can open and close automatically
+- **Steps, in order:** 1. A player press the keypay mounted over the doorside 2. The three door panels slide apart simultaneously 3. the door remain open while a player is inside the detecting area 4. after the player leave the dectecting area, the door will close at 2.5s 5. if you go back to the door, the door will stop closing.
+- **Built with:** Animator state machine, using Open and Close triggers, an animation clip and C# scripts
+- **Linked to an interaction?** Yes, through XR simple interactable on both sides of the door
+- **How to see it:** Entering the play mode, closeing to the airlock_door use the Grip button on the keypad to open it. Walk through the door and leave it(the detecting area is invisible, just dont stand near the door). Returing your body, you will see the door automatically close in 2.5s.
 
 ### Soundscape
 
